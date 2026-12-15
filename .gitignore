@@ -486,3 +486,7 @@ UiPathAutomation/.local/
 UiPathAutomation/.storage/
 UiPathAutomation/.screenshots/
 UiPathAutomation/.settings/
+UiPathAutomation/.tmh/
+UiPathAutomation/AGENTS.md
+UiPathAutomation/CLAUDE.md
+UiPathAutomation/entry-points.json

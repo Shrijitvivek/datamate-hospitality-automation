@@ -1,0 +1,6 @@
+{
+  "Name": "Datamate_Report_Automation",
+  "ProjectType": "Process",
+  "Description": "UiPath-based automation PoC to generate and deliver hourly hospitality reports as PDFs.",
+  "MainFile": "Main.xaml"
+}

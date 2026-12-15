@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="aiY86IqnRU268EunMFNblw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="288, 181, 120, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd cls='WindowsForms10.Button.*' title='Reports' /&gt;" Guid="bb68a069-ec05-4342-a256-ffff80e4e05c" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Hospitality Reporting System - Dashboard' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="2e21ec02ae5dfe76ebd2c59a6f28413c.jpg" xmlns="">0kOniNC_N1UurqzphU-A8xQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

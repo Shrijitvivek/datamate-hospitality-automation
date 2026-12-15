@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Hospitality Reporting System",
+  "Type": "App",
+  "Id": "UwrA9ij3dkKJXUFKm-ZyUQ",
+  "Reference": "_gBo-fsoZ0KjgvXeh8KPRg/UwrA9ij3dkKJXUFKm-ZyUQ",
+  "Created": "2026-12-13T13:16:39.2117533Z",
+  "Updated": "2026-12-13T13:16:39.2117533Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

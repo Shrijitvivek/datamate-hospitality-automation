@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="0n52swvKREWtHEnrUe8ybw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="258, 226, 160, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlname='generateButton' /&gt;" Guid="368739ac-19df-4487-9c39-37f41622504f" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="b42f1623f8a1d5d6957477f06402f796.jpg" xmlns="">0PzS8eTzVXEubWnZWloFjAw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

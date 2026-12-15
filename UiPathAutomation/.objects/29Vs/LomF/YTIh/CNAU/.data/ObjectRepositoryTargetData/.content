@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="fNvY6i1phUKVLAk8gO6ERg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="438, 226, 140, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlname='exportPdfButton' /&gt;" Guid="5c9f382b-6323-4daf-a870-9969989cac54" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="369a5c911ad58c147280e7898f1edbea.jpg" xmlns="">0oLSA8u3-YEyA7EXIlm5yfA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

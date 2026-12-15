@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="VHuRBoi4gEWMfXeXTRrYKA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="450, 327, 500, 350" FilePath="C:\Users\infocreon\Desktop\Datamate-Hospitality-Automation\SampleApplication\bin\Debug\net8.0-windows\hospitalitydemo.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABRSURBVDhP1c+xDQAgCERRZmP/eWixIiEnCEYLLV6D8o2kqnRiGhgR0UoZYObUYwH8m8GlZSC6gDM8/yBQKQM48y+be4EILqeBCMa8VqBrGuwafATIM/bpFdMAAAAASUVORK5CYII=" Selector="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Hospitality Reporting System' /&gt;" Version="V3">
+      <TargetApp.SapInfo>
+        <SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="None" />
+      </TargetApp.SapInfo>
+      <imageRef attrName="InformativeScreenshot" originalValue="cb0669efc7f29d7e059bbd2953c30c41.jpg" xmlns="">0ZLknszelGk6jMbfVbXJRNg</imageRef>
+    </TargetApp>
+    <NInteractionMode x:Key="InteractionMode">HardwareEvents</NInteractionMode>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Export PDF",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "CNAUg7XpHUa6iz2W3vW9fQ",
+  "Reference": "_gBo-fsoZ0KjgvXeh8KPRg/CNAUg7XpHUa6iz2W3vW9fQ",
+  "ParentRef": "_gBo-fsoZ0KjgvXeh8KPRg/YTIhRjgbMUmhZwb2G0lw0g",
+  "Created": "2026-12-14T13:25:02.7647238Z",
+  "Updated": "2026-12-14T13:25:02.7647238Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

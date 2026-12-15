@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Bar Sales Report",
+  "Type": "Element",
+  "TaxonomyType": "Container",
+  "Id": "q_wAmmVLXUO_dg7y4x6-eQ",
+  "Reference": "_gBo-fsoZ0KjgvXeh8KPRg/q_wAmmVLXUO_dg7y4x6-eQ",
+  "ParentRef": "_gBo-fsoZ0KjgvXeh8KPRg/YTIhRjgbMUmhZwb2G0lw0g",
+  "Created": "2026-12-14T08:04:18.1283642Z",
+  "Updated": "2026-12-14T08:04:18.1283642Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

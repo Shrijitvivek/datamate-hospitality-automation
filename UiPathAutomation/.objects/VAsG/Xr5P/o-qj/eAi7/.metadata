@@ -1,0 +1,14 @@
+﻿{
+  "Name": "BarSalesReport",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "eAi74J3LF0uoC2tsh8L9Gg",
+  "Reference": "_gBo-fsoZ0KjgvXeh8KPRg/eAi74J3LF0uoC2tsh8L9Gg",
+  "ParentRef": "_gBo-fsoZ0KjgvXeh8KPRg/o-qjt2jQPE-hJaLHupwKdA",
+  "Created": "2026-12-15T05:31:22.5923742Z",
+  "Updated": "2026-12-15T05:31:22.5923742Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

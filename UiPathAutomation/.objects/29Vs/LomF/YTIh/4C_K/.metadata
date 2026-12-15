@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Reports",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "4C_Kr9QxKUqy0OG2d8Nu0w",
+  "Reference": "_gBo-fsoZ0KjgvXeh8KPRg/4C_Kr9QxKUqy0OG2d8Nu0w",
+  "ParentRef": "_gBo-fsoZ0KjgvXeh8KPRg/YTIhRjgbMUmhZwb2G0lw0g",
+  "Created": "2026-12-14T05:48:21.5770865Z",
+  "Updated": "2026-12-14T05:48:21.5770865Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

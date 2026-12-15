@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Hospitality Reporting System",
+  "Type": "Screen",
+  "Id": "kkhnQNMQhkCjeewEYL3GHw",
+  "Reference": "_gBo-fsoZ0KjgvXeh8KPRg/kkhnQNMQhkCjeewEYL3GHw",
+  "ParentRef": "_gBo-fsoZ0KjgvXeh8KPRg/xktmojjgqk2N_ls493Hjkw",
+  "Created": "2026-12-13T13:16:39.553859Z",
+  "Updated": "2026-12-13T13:16:39.553859Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

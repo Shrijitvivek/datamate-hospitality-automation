@@ -1,46 +1,69 @@
+
 using System; // Provides basic C# features.
 using System.Drawing; // Provides sizes, positions, fonts and colours.
 using System.Windows.Forms; // Provides Windows Forms controls.
 
-namespace HospitalityDemo // Groups our application classes.
+namespace HospitalityDemo
 {
-    public class MainForm : Form // Creates the dashboard window.
+    public class MainForm : Form
     {
-        public MainForm() // Runs when the dashboard is created.
+        public MainForm()
         {
-            Text = "Hospitality Reporting System - Dashboard"; // Sets window title.
-            Size = new Size(700, 450); // Sets window width and height.
-            StartPosition = FormStartPosition.CenterScreen; // Centres the window.
+            // Configure the dashboard window.
+            Text = "Hospitality Reporting System - Dashboard";
+            Size = new Size(700, 450);
+            StartPosition = FormStartPosition.CenterScreen;
 
-            Label title = new Label(); // Creates a title label.
-            title.Text = "Main Dashboard"; // Sets the title text.
-            title.Font = new Font("Arial", 20, FontStyle.Bold); // Makes the title bold.
-            title.Location = new Point(250, 50); // Sets title position.
-            title.AutoSize = true; // Adjusts label size automatically.
+            // Create the dashboard title.
+            Label title = new Label();
+            title.Text = "Main Dashboard";
+            title.Font = new Font("Arial", 20, FontStyle.Bold);
+            title.Location = new Point(250, 50);
+            title.AutoSize = true;
 
-            Button reportsButton = new Button(); // Creates the Reports button.
-            reportsButton.Text = "Reports"; // Sets button text.
-            reportsButton.Location = new Point(280, 150); // Sets button position.
-            reportsButton.Size = new Size(120, 40); // Sets button dimensions.
-            reportsButton.Click += (sender, e) => // Runs when Reports is clicked.
+            // Create the Billing button.
+            Button billingButton = new Button();
+            billingButton.Text = "Billing";
+            billingButton.Location = new Point(280, 130);
+            billingButton.Size = new Size(120, 40);
+
+            // Open the billing screen when clicked.
+            billingButton.Click += (sender, e) =>
             {
-                BarSalesForm report = new BarSalesForm(); // Creates the report window.
-                report.Show(); // Opens the report window.
+                BillingForm billing = new BillingForm();
+                billing.ShowDialog();
             };
 
-            Button logoutButton = new Button(); // Creates the Logout button.
-            logoutButton.Text = "Logout"; // Sets button text.
-            logoutButton.Location = new Point(280, 220); // Sets button position.
-            logoutButton.Size = new Size(120, 40); // Sets button dimensions.
+            // Create the Reports button.
+            Button reportsButton = new Button();
+            reportsButton.Text = "Reports";
+            reportsButton.Location = new Point(280, 190);
+            reportsButton.Size = new Size(120, 40);
 
-            logoutButton.Click += (sender, e) => // Runs when Logout is clicked.
+            // Open the report screen when clicked.
+            reportsButton.Click += (sender, e) =>
             {
-                Application.Restart(); // Closes and restarts the application.
+                BarSalesForm report = new BarSalesForm();
+                report.Show();
             };
 
-            Controls.Add(title); // Adds the title to the dashboard.
-            Controls.Add(reportsButton); // Adds the Reports button.
-            Controls.Add(logoutButton); // Adds the Logout button.
+            // Create the Logout button.
+            Button logoutButton = new Button();
+            logoutButton.Text = "Logout";
+            logoutButton.Location = new Point(280, 250);
+            logoutButton.Size = new Size(120, 40);
+
+            // Restart the application when logging out.
+            logoutButton.Click += (sender, e) =>
+            {
+                Application.Restart();
+            };
+
+            // Add all controls to the dashboard.
+            Controls.Add(title);
+            Controls.Add(billingButton);
+            Controls.Add(reportsButton);
+            Controls.Add(logoutButton);
         }
     }
 }

@@ -11,6 +11,8 @@ static class Program
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
+        // Create the SQLite database and Sales table before opening the application
+        DatabaseHelper.InitializeDatabase();
         Application.Run(new Form1());
     }    
 }

@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Luminara - Owner Dashboard</title>
+
+    <style>
+        /* Basic dashboard styling */
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+        }
+
+        /* KPI cards layout */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Item breakdown table */
+        .table-container {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+        }
+
+        #status {
+            margin-top: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Hotel Luminara</h1>
+        <p class="subtitle">Owner Sales Dashboard</p>
+    </header>
+
+    <!-- Sales summary cards -->
+    <section class="cards">
+        <div class="card">
+            <h3>Total Sales</h3>
+            <div class="value" id="totalSales">Loading...</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Items Sold</h3>
+            <div class="value" id="totalQuantity">Loading...</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Transactions</h3>
+            <div class="value" id="totalRows">Loading...</div>
+        </div>
+    </section>
+
+    <!-- Report details -->
+    <section class="table-container">
+        <h2>Item Breakdown</h2>
+
+        <p id="reportDetails">Loading report details...</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity Sold</th>
+                    <th>Sales Amount</th>
+                </tr>
+            </thead>
+            <tbody id="salesTable"></tbody>
+        </table>
+
+        <p id="status">Connecting to dashboard API...</p>
+    </section>
+
+    <script>
+        // Fetch the latest processed report from the FastAPI backend.
+        async function loadDashboard() {
+            const status = document.getElementById("status");
+
+            try {
+                const response = await fetch("/dashboard");
+
+                if (!response.ok) {
+                    throw new Error("Dashboard API request failed");
+                }
+
+                const data = await response.json();
+
+                if (data.status !== "SUCCESS") {
+                    throw new Error("No valid report data available");
+                }
+
+                // Display the sales summary.
+                document.getElementById("totalSales").textContent =
+                    "₹" + Number(data.sales_summary.total_sales).toLocaleString("en-IN");
+
+                document.getElementById("totalQuantity").textContent =
+                    Number(data.sales_summary.total_quantity).toLocaleString("en-IN");
+
+                document.getElementById("totalRows").textContent =
+                    Number(data.sales_summary.total_rows).toLocaleString("en-IN");
+
+                // Display the report filters and refresh time.
+                document.getElementById("reportDetails").textContent =
+                    "Business Date: " + data.business_date +
+                    " | Outlet: " + data.outlet +
+                    " | Category: " + data.category +
+                    " | Last Successful Refresh: " + data.last_successful_refresh;
+
+                // Populate the item breakdown table safely.
+                const table = document.getElementById("salesTable");
+                table.replaceChildren();
+
+                data.item_breakdown.forEach(item => {
+                    const row = document.createElement("tr");
+
+                    const nameCell = document.createElement("td");
+                    nameCell.textContent = item.item;
+
+                    const quantityCell = document.createElement("td");
+                    quantityCell.textContent =
+                        Number(item.quantity_sold).toLocaleString("en-IN");
+
+                    const amountCell = document.createElement("td");
+                    amountCell.textContent =
+                        "₹" + Number(item.sales_amount).toLocaleString("en-IN");
+
+                    row.append(nameCell, quantityCell, amountCell);
+                    table.appendChild(row);
+                });
+
+                status.textContent = "Dashboard loaded successfully.";
+
+            } catch (error) {
+                // Show an error without replacing the dashboard with false data.
+                status.textContent = "Unable to load dashboard: " + error.message;
+            }
+        }
+        
+        // Load dashboard immediately.
+        loadDashboard();
+        // Refresh dashboard automatically every 10 seconds.
+        setInterval(loadDashboard, 10000);
+    </script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 using QuestPDF.Fluent; // Provides PDF document creation methods.
 using QuestPDF.Helpers; // Provides PDF colours and styling.
 using QuestPDF.Infrastructure; // Provides PDF configuration and container types.
+using Microsoft.Data.Sqlite; // Provides SQLite database connectivity.
 using System; // Provides date and decimal data types.
 using System.Collections.Generic; // Allows storing multiple sales records.
 using System.Drawing; // Provides positions, fonts and colours.
@@ -22,15 +23,41 @@ namespace HospitalityDemo // Groups the application classes.
             public decimal UnitPrice; // Stores the unit price.
         }
 
-        private List<SalesRecord> salesData = new List<SalesRecord>() // Stores synthetic sales data.
+        // Stores sales records loaded from the SQLite database.
+        private List<SalesRecord> salesData = new List<SalesRecord>();
+
+        // Loads all sales records from SQLite whenever the report is generated.
+        private void LoadSalesData()
         {
-            new SalesRecord { Date = new DateTime(2026, 12, 11), Outlet = "Bar", Category = "Spirits", Item = "Whisky", Quantity = 24, UnitPrice = 500m }, // Whisky sales.
-            new SalesRecord { Date = new DateTime(2026, 12, 11), Outlet = "Bar", Category = "Beer", Item = "Beer", Quantity = 36, UnitPrice = 300m }, // Beer sales.
-            new SalesRecord { Date = new DateTime(2026, 12, 11), Outlet = "Bar", Category = "Spirits", Item = "Brandy", Quantity = 18, UnitPrice = 400m }, // Brandy sales.
-            new SalesRecord { Date = new DateTime(2026, 12, 11), Outlet = "Bar", Category = "Spirits", Item = "Vodka", Quantity = 12, UnitPrice = 500m }, // Vodka sales.
-            new SalesRecord { Date = new DateTime(2026, 12, 11), Outlet = "Restaurant", Category = "Food", Item = "Meals", Quantity = 10, UnitPrice = 350m }, // Restaurant sales.
-            new SalesRecord { Date = new DateTime(2026, 12, 10), Outlet = "Bar", Category = "Beer", Item = "Beer", Quantity = 5, UnitPrice = 300m } // Previous-day beer sales.
-        };
+            salesData.Clear(); // Removes previously loaded records.
+
+            // Opens a connection to the existing hospitality database.
+            using var connection = new SqliteConnection("Data Source=hospitality.db");
+            connection.Open();
+
+            // Reads all stored sales records.
+            string query = @"
+                SELECT BusinessDate, Outlet, Category, Item, Quantity, UnitPrice
+                FROM Sales
+                ORDER BY Id;";
+
+            using var command = new SqliteCommand(query, connection);
+            using var reader = command.ExecuteReader();
+
+            // Converts each database row into a SalesRecord object.
+            while (reader.Read())
+            {
+                salesData.Add(new SalesRecord
+                {
+                    Date = DateTime.Parse(reader.GetString(0)), // Reads business date.
+                    Outlet = reader.GetString(1), // Reads outlet.
+                    Category = reader.GetString(2), // Reads category.
+                    Item = reader.GetString(3), // Reads item name.
+                    Quantity = reader.GetInt32(4), // Reads quantity.
+                    UnitPrice = Convert.ToDecimal(reader.GetDouble(5)) // Reads unit price.
+                });
+            }
+        }
 
         public BarSalesForm() // Runs when the report window opens.
         {
@@ -129,6 +156,16 @@ namespace HospitalityDemo // Groups the application classes.
                 {
                     MessageBox.Show("From Date cannot be after To Date."); // Displays a validation message.
                     return; // Stops report generation.
+                }
+
+                try // Handles database loading errors.
+                {
+                    LoadSalesData(); // Loads the latest records from SQLite.
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to load sales data: " + ex.Message);
+                    return; // Stops report generation if database loading fails.
                 }
 
                 preview.Rows.Clear(); // Clears the previous report.

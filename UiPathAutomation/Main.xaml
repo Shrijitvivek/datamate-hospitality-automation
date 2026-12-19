@@ -273,7 +273,7 @@
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Hospitality Reporting System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="790,4191" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Hospitality Reporting System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="790,4191" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>

@@ -1,5 +1,6 @@
 
 from pathlib import Path
+from datetime import datetime
 import sqlite3
 
 from fastapi import FastAPI
@@ -20,11 +21,28 @@ def get_connection():
     return connection
 
 
+def get_export_timestamp(exported):
+    """Convert the PDF export time into a comparable timestamp."""
+
+    try:
+        return datetime.strptime(
+            exported.strip(),
+            "%d %b %Y %H:%M:%S %z"
+        ).timestamp()
+
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+
 @app.get("/")
 def home():
     """Serve the visual owner dashboard."""
+
     if not HTML_PATH.exists():
-        return {"status": "ERROR", "message": "Dashboard HTML file not found"}
+        return {
+            "status": "ERROR",
+            "message": "Dashboard HTML file not found"
+        }
 
     return FileResponse(HTML_PATH)
 
@@ -32,34 +50,59 @@ def home():
 @app.get("/health")
 def health():
     """Check database connectivity."""
+
     try:
         connection = get_connection()
         connection.execute("SELECT 1")
         connection.close()
 
-        return {"status": "SUCCESS", "database": "Connected"}
+        return {
+            "status": "SUCCESS",
+            "database": "Connected"
+        }
 
     except Exception as error:
-        return {"status": "ERROR", "message": str(error)}
+        return {
+            "status": "ERROR",
+            "message": str(error)
+        }
 
 
 @app.get("/dashboard")
 def get_dashboard():
-    """Return the latest processed report and item breakdown."""
+    """Return the most recently exported valid report."""
+
     connection = get_connection()
 
     try:
-        report = connection.execute(
-            """
-            SELECT *
-            FROM reports
-            ORDER BY id DESC
-            LIMIT 1
-            """
-        ).fetchone()
+        reports = connection.execute(
+            "SELECT * FROM reports"
+        ).fetchall()
 
-        if report is None:
-            return {"status": "ERROR", "message": "No processed reports found"}
+        # Select reports with valid export timestamps.
+        valid_reports = []
+
+        for report in reports:
+            timestamp = get_export_timestamp(
+                report["exported"]
+            )
+
+            if timestamp is not None:
+                valid_reports.append(
+                    (timestamp, report["id"], report)
+                )
+
+        if not valid_reports:
+            return {
+                "status": "ERROR",
+                "message": "No reports with valid export timestamps found"
+            }
+
+        # Select by actual export time, not insertion order.
+        report = max(
+            valid_reports,
+            key=lambda entry: (entry[0], entry[1])
+        )[2]
 
         sales = connection.execute(
             """

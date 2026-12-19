@@ -5,7 +5,8 @@
   "main": "Main.xaml",
   "dependencies": {
     "UiPath.System.Activities": "[26.10.2]",
-    "UiPath.UIAutomation.Activities": "[26.10.10]"
+    "UiPath.UIAutomation.Activities": "[26.10.10]",
+    "UiPath.WebAPI.Activities": "[2.6.0-preview]"
   },
   "webServices": [],
   "entitiesStores": [],

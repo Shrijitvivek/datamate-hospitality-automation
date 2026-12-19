@@ -1,0 +1,10 @@
+{
+  "repeat_count": 5,
+  "interval_seconds": 10,
+  "output_folder": "C:\\Users\\infocreon\\Downloads",
+  "report_type": "Bar Sales Report",
+  "from_date": "2026-12-11",
+  "to_date": "2026-12-16",
+  "outlet": "Bar",
+  "category": "All"
+}

@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -42,6 +42,17 @@
       <x:String>System.Linq.Expressions</x:String>
       <x:String>UiPath.Shared.Activities.Business</x:String>
       <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -95,15 +106,102 @@
       <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
       <AssemblyReference>System.CodeDom</AssemblyReference>
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="761,3291" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="790,6707" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="toDateText" />
+      <Variable x:TypeArguments="x:String" Name="fromDateText" />
+      <Variable x:TypeArguments="x:String" Name="category" />
+      <Variable x:TypeArguments="x:String" Name="outlet" />
+      <Variable x:TypeArguments="x:String" Name="outputFolder" />
+      <Variable x:TypeArguments="x:String" Name="configText" />
+      <Variable x:TypeArguments="njl:JObject" Name="configObject" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="intervalSeconds" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="repeatCount" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Hospitality Reporting System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="720,799" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="0a2e7ed0-f6a0-4bca-8af8-cb414f9e6eb3" Version="V2">
+    <ui:ReadTextFile File="{x:Null}" Content="[configText]" DisplayName="Read Text File" FileName="C:\Users\infocreon\Desktop\Datamate-Hospitality-Automation\UiPathAutomation\config.json" sap:VirtualizedContainerService.HintSize="790,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+    <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="790,345" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[configObject]" JsonString="[configText]" />
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[repeatCount]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[CInt(configObject("repeat_count").ToString)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[intervalSeconds]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[CInt(configObject("interval_seconds").ToString)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[outputFolder]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[configObject("output_folder").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[outlet]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[configObject("outlet").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[category]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[configObject("category").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[fromDateText]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[configObject("from_date").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="790,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[toDateText]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[configObject("to_date").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Hospitality Reporting System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="790,799" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="0a2e7ed0-f6a0-4bca-8af8-cb414f9e6eb3" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -175,86 +273,165 @@
         </uix:TargetApp>
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Hospitality Reporting System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="720,2469" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Hospitality Reporting System" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="790,4191" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="718,2222" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="788,3944" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Login'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="684,194" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Login'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,194" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable ContentHash="Wz86RcC3-ESgTutBJyT-dQ" DesignTimeRectangle="188, 251, 100, 23" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd cls='WindowsForms10.Button.*' title='Login' /&gt;" Guid="63fc6df9-5caf-4851-a740-b168dd9cffd1" InformativeScreenshot="950425358f87602bc02361e45fb7007c.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/-68tMTHF2U-bIz3lqJJK4w" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Hospitality Reporting System' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'OK'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="684,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'OK'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable ContentHash="ob2Go4hAeUqxhLHtUMTTJA" DesignTimeRectangle="47, 99, 75, 23" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlid='2' title='OK' /&gt;" Guid="22717223-4612-4a65-b0ae-f94f0aba88d3" InformativeScreenshot="8e90c187b045d31851eaf90181fb3a68.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/yhlUbe7ej06a5vP-haVAMw" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='#32770' idx='*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Reports'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="684,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Reports'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable ContentHash="aiY86IqnRU268EunMFNblw" DesignTimeRectangle="288, 181, 120, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd cls='WindowsForms10.Button.*' title='Reports' /&gt;" Guid="bb68a069-ec05-4342-a256-ffff80e4e05c" InformativeScreenshot="2e21ec02ae5dfe76ebd2c59a6f28413c.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/4C_Kr9QxKUqy0OG2d8Nu0w" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Hospitality Reporting System - Dashboard' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Bar Sales Report'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="684,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Bar Sales Report'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,194" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable ContentHash="Gpq2f2c6GUKyD3SP3oNbTQ" DesignTimeRectangle="8, 31, 834, 611" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;ctrl name='Bar Sales Report' role='client' /&gt;" Guid="af3bafd4-97f4-4dd6-9d71-9049ab540c1c" InformativeScreenshot="8032bd255b5f207c8480d6476e24890e.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/q_wAmmVLXUO_dg7y4x6-eQ" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <ui:RepeatNumberOfTimesX DisplayName="Repeat Number of Times" sap:VirtualizedContainerService.HintSize="684,1386" sap2010:WorkflowViewState.IdRef="RepeatNumberOfTimesX_1" NumberOfTimes="5" StartAt="1">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'From Date'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,194" sap2010:WorkflowViewState.IdRef="NClick_15" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="138, 116, 200, 23" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd ctrlname='fromDate' matching:ctrlname='fuzzy' fuzzylevel:ctrlname='0.0' /&gt;" Guid="fc6baa66-2a12-476c-b477-8c4a079bf676" InformativeScreenshot="8027719df69539b6e1e2912a442f72cd.jpg" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="48, 121, 65, 15" ElementType="Text" FuzzySelectorArgument="&lt;wnd cls='WindowsForms10.Static.*' title='From Date:' fuzzylevel:cls='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' check:text='From Date:' /&gt;" Guid="19b8dfa1-7893-40fb-9aae-446fb538bb42" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'From Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,246" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Text="[DateTime.ParseExact(fromDateText, &quot;yyyy-MM-dd&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;MM-dd-yyyy&quot;)]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="p2aRWLbcnkOMkHA2DduwWw" DesignTimeRectangle="138, 116, 200, 23" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd ctrlname='fromDate' matching:ctrlname='fuzzy' fuzzylevel:ctrlname='0.0' /&gt;" Guid="c45a0a5c-1ab7-4128-b6ca-796e45e898ef" InformativeScreenshot="8027719df69539b6e1e2912a442f72cd.jpg" IsResponsive="True" Reference="_gBo-fsoZ0KjgvXeh8KPRg/flXtqLnsEka_bNR6HQKA-g" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="48, 121, 65, 15" ElementType="Text" FuzzySelectorArgument="&lt;wnd cls='WindowsForms10.Static.*' title='From Date:' fuzzylevel:cls='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' check:text='From Date:' /&gt;" Guid="abf0c108-04c9-4a68-8a87-6e7b4d318be6" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'To Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,246" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Text="[DateTime.ParseExact(toDateText, &quot;yyyy-MM-dd&quot;, System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;MM-dd-yyyy&quot;)]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="hy-3ndVWIUGdayANw0SvIw" DesignTimeRectangle="498, 116, 200, 23" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd ctrlname='toDate' matching:ctrlname='fuzzy' fuzzylevel:ctrlname='0.0' /&gt;" Guid="3e2f92c3-a7d1-4844-9970-2b198aa91571" InformativeScreenshot="c40412d5e04aab7ea93f1e76e9f9f41f.jpg" IsResponsive="True" Reference="_gBo-fsoZ0KjgvXeh8KPRg/0tbTjyWvT0aJil-8w2MUGw" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="428, 121, 50, 15" ElementType="Text" FuzzySelectorArgument="&lt;wnd cls='WindowsForms10.Static.*' title='To Date:' fuzzylevel:cls='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' check:text='To Date:' /&gt;" Guid="9a2fb90c-420a-4907-93ea-8880ab60ae28" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NSelectItem DisplayName="Select Item 'Outlet'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,195" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="[outlet]" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+              <uix:NSelectItem.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="2">
+                  <x:String>Bar</x:String>
+                  <x:String>Restaurant</x:String>
+                </scg:List>
+              </uix:NSelectItem.Items>
+              <uix:NSelectItem.Target>
+                <uix:TargetAnchorable ContentHash="bo7f21Y770O2UycD7PnabA" DesignTimeRectangle="138, 171, 200, 23" ElementType="DropDown" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd ctrlname='outlet' matching:ctrlname='fuzzy' fuzzylevel:ctrlname='0.0' /&gt;&lt;ctrl automationid='outlet' role='combo box' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;" Guid="ee16b72f-3453-486b-9398-a4cd29b543bd" InformativeScreenshot="bb61efd0814c63c210f15270ee111e76.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/P8QTU4oJDk6QmcLPpP3vVQ" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="48, 176, 43, 15" ElementType="Text" FuzzySelectorArgument="&lt;wnd cls='WindowsForms10.Static.*' title='Outlet:' fuzzylevel:cls='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' /&gt;&lt;ctrl name='Outlet:' role='text' automationid='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' check:text='Outlet:' /&gt;" Guid="cb20aed7-8c27-46ea-bdbc-8c30629ec94d" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NSelectItem.Target>
+            </uix:NSelectItem>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Category'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="754,246" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="SameAsCard" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Text="[category]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="CVIH1bvlOkCxWRdVFOXTbA" DesignTimeRectangle="498, 171, 200, 23" ElementType="DropDown" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;wnd ctrlname='category' matching:ctrlname='fuzzy' fuzzylevel:ctrlname='0.0' /&gt;" Guid="0437ca2a-a987-43e1-8cf8-eb97c846978b" InformativeScreenshot="7ac4a3bf27ae60b97600ac2e26734e90.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/rqUEthaadEeaWnjO4q9h-Q" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="428, 176, 58, 15" ElementType="Text" FuzzySelectorArgument="&lt;wnd cls='WindowsForms10.Static.*' title='Category:' fuzzylevel:cls='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' check:text='Category:' /&gt;" Guid="b2b19e82-e5ca-47c0-9d4e-9155bae4ee1e" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <ui:RepeatNumberOfTimesX DisplayName="Repeat Number of Times" sap:VirtualizedContainerService.HintSize="754,1981" sap2010:WorkflowViewState.IdRef="RepeatNumberOfTimesX_1" NumberOfTimes="[repeatCount]" StartAt="1">
               <ui:RepeatNumberOfTimesX.Body>
                 <ActivityAction x:TypeArguments="x:Int32">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentItem" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,1196" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,1791" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:Int32" Default="0" Name="CurrentItem" />
+                    </Sequence.Variables>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Generate Report'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,194" sap2010:WorkflowViewState.IdRef="NClick_11" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
-                      <uix:NClick.Target>
-                        <uix:TargetAnchorable ContentHash="0n52swvKREWtHEnrUe8ybw" DesignTimeRectangle="258, 226, 160, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlname='generateButton' /&gt;" Guid="368739ac-19df-4487-9c39-37f41622504f" InformativeScreenshot="b42f1623f8a1d5d6957477f06402f796.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/6eZfKDKyC02Vb5UXuUsLqA" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                      </uix:NClick.Target>
-                    </uix:NClick>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Export PDF'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,194" sap2010:WorkflowViewState.IdRef="NClick_12" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+                    <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Private: Send Hotkey 'WindowsForms10.Button.a...'" sap:VirtualizedContainerService.HintSize="686,187" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="enter" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
+                      <ui:SendHotkey.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9eaf72f1-0b2a-4d18-84d6-72db3d7377ca" InformativeScreenshot="d387df7972ebc396bf1e4c3d384ef1fa" Selector="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;&lt;wnd ctrlname='generateButton' /&gt;">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:SendHotkey.Target>
+                    </ui:SendHotkey>
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,356" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                      <ui:CommentOut.Body>
+                        <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="650,245" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Generate Report'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,185" sap2010:WorkflowViewState.IdRef="NClick_11" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ContentHash="0n52swvKREWtHEnrUe8ybw" DesignTimeRectangle="258, 226, 160, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlname='generateButton' /&gt;" Guid="368739ac-19df-4487-9c39-37f41622504f" InformativeScreenshot="b42f1623f8a1d5d6957477f06402f796.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/6eZfKDKyC02Vb5UXuUsLqA" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                        </Sequence>
+                      </ui:CommentOut.Body>
+                    </ui:CommentOut>
+                    <Delay Duration="[TimeSpan.FromSeconds(3)]" sap:VirtualizedContainerService.HintSize="686,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Export PDF'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,194" sap2010:WorkflowViewState.IdRef="NClick_12" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable ContentHash="fNvY6i1phUKVLAk8gO6ERg" DesignTimeRectangle="438, 226, 140, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlname='exportPdfButton' /&gt;" Guid="5c9f382b-6323-4daf-a870-9969989cac54" InformativeScreenshot="369a5c911ad58c147280e7898f1edbea.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/CNAUg7XpHUa6iz2W3vW9fQ" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                       </uix:NClick.Target>
                     </uix:NClick>
-                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'BarSalesReport'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,246" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Text="[&quot;BarSalesReport_&quot; + Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.pdf&quot;]" Version="V5">
+                    <Delay Duration="[TimeSpan.FromSeconds(2)]" sap:VirtualizedContainerService.HintSize="686,123" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'BarSalesReport'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,246" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Text="[System.IO.Path.Combine(outputFolder, &quot;BarSalesReport_&quot; + Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.pdf&quot;)]" Version="V5">
                       <uix:NTypeInto.Target>
                         <uix:TargetAnchorable ContentHash="D6LdXzuC6EGJP3K0HoCySA" DesignTimeRectangle="136, 375, 531, 17" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd aaname='Explorer Pane' cls='DirectUIHWND' /&gt;&lt;wnd aaname='File name:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="a358e028-e5bb-47fc-8d27-8d30bf88e2f5" InformativeScreenshot="fad0c4097a20fd04bf547e94cb43e658.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/eAi74J3LF0uoC2tsh8L9Gg" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='#32770' title='Save Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                       </uix:NTypeInto.Target>
-                      <uix:NTypeInto.VerifyOptions>
-                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
-                          <uix:VerifyExecutionTypeIntoOptions.Retry>
-                            <InArgument x:TypeArguments="x:Boolean" />
-                          </uix:VerifyExecutionTypeIntoOptions.Retry>
-                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
-                            <InArgument x:TypeArguments="x:Double" />
-                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
-                        </uix:VerifyExecutionTypeIntoOptions>
-                      </uix:NTypeInto.VerifyOptions>
                     </uix:NTypeInto>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '&amp;Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,194" sap2010:WorkflowViewState.IdRef="NClick_13" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '&amp;Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,194" sap2010:WorkflowViewState.IdRef="NClick_13" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable ContentHash="gjb5TYfKmUi2T9bhCerdvQ" DesignTimeRectangle="487, 475, 88, 26" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Save' /&gt;" Guid="399a3d86-8a43-4eeb-994c-afe0953c75ef" InformativeScreenshot="b6a7eec3b7202d0e89c17ca20f847d4c.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/tueKxEgvAkqJX4uWaZb9OQ" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='#32770' title='Save Bar Sales Report' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                       </uix:NClick.Target>
                     </uix:NClick>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'OK'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,194" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'OK'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,194" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="158277fe-d215-4ef6-bac7-d97a1c0b20c5" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable ContentHash="YZOxTrkQ6EmG7jl1mEnWFw" DesignTimeRectangle="95, 99, 75, 23" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;wnd ctrlid='2' title='OK' /&gt;" Guid="e1e60646-42b3-4fd0-8ca7-310c6490121b" InformativeScreenshot="017198fceb4ce7a2776a5b6c4c1c2e42.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/YtpSlA11MUq9kwe1AozusQ" ScopeSelectorArgument="&lt;wnd app='hospitalitydemo.exe' cls='#32770' idx='*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                       </uix:NClick.Target>
                     </uix:NClick>
-                    <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="616,114" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                    <Delay Duration="[TimeSpan.FromSeconds(intervalSeconds)]" sap:VirtualizedContainerService.HintSize="616,114" sap2010:WorkflowViewState.IdRef="Delay_1" />
                   </Sequence>
                 </ActivityAction>
               </ui:RepeatNumberOfTimesX.Body>
@@ -270,7 +447,7 @@
         </ActivityFunc>
       </uix:NApplicationCard.OCREngine>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp Area="450, 327, 500, 350" ContentHash="OsWaNJaD-0u3OxAkNVpTDA" FilePath="C:\Users\infocreon\Desktop\Datamate-Hospitality-Automation\SampleApplication\bin\Debug\net8.0-windows\hospitalitydemo.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABRSURBVDhP1c+xDQAgCERRZmP/eWixIiEnCEYLLV6D8o2kqnRiGhgR0UoZYObUYwH8m8GlZSC6gDM8/yBQKQM48y+be4EILqeBCMa8VqBrGuwafATIM/bpFdMAAAAASUVORK5CYII=" InformativeScreenshot="cb0669efc7f29d7e059bbd2953c30c41.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/o-qjt2jQPE-hJaLHupwKdA" Selector="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Hospitality Reporting System' /&gt;" Version="V3">
+        <uix:TargetApp Area="450, 327, 500, 350" ContentHash="c2DqpQN6SECloj8uX95ccw" FilePath="C:\Users\infocreon\Desktop\Datamate-Hospitality-Automation\SampleApplication\bin\Debug\net8.0-windows\hospitalitydemo.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABRSURBVDhP1c+xDQAgCERRZmP/eWixIiEnCEYLLV6D8o2kqnRiGhgR0UoZYObUYwH8m8GlZSC6gDM8/yBQKQM48y+be4EILqeBCMa8VqBrGuwafATIM/bpFdMAAAAASUVORK5CYII=" InformativeScreenshot="cb0669efc7f29d7e059bbd2953c30c41.jpg" Reference="_gBo-fsoZ0KjgvXeh8KPRg/-2g99kwQ10Ctcx4M_d03ww" Selector="&lt;wnd app='hospitalitydemo.exe' cls='WindowsForms10.Window.*' title='Hospitality Reporting System' /&gt;" Version="V3">
           <uix:TargetApp.SapInfo>
             <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="None" />
           </uix:TargetApp.SapInfo>
